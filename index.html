@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>云上番茄钟 · Pomodoro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <h1>云上番茄钟</h1>
+      <p class="head__sub">专注 25 分钟，休息 5 分钟 · 数据仅保存在本地浏览器</p>
+    </header>
+
+    <section class="timer" id="timer">
+      <div class="timer__ring">
+        <svg viewBox="0 0 220 220" class="ring" aria-hidden="true">
+          <circle class="ring__bg" cx="110" cy="110" r="96" />
+          <circle class="ring__fg" id="ring-fg" cx="110" cy="110" r="96" />
+        </svg>
+        <div class="timer__face">
+          <div class="timer__time" id="time">25:00</div>
+          <div class="timer__phase" id="phase">专注</div>
+        </div>
+      </div>
+      <div class="timer__actions">
+        <button id="start" class="btn btn--primary" type="button">开始</button>
+        <button id="reset" class="btn" type="button">重置</button>
+        <button id="switch" class="btn btn--ghost" type="button">切到休息</button>
+      </div>
+      <p class="timer__stat">今日已完成 <strong id="done-count">0</strong> 个番茄</p>
+    </section>
+
+    <section class="tasks">
+      <h2 class="tasks__title">本次专注要做什么？</h2>
+      <form id="task-form" class="composer" autocomplete="off">
+        <input id="task-input" class="composer__input" type="text" maxlength="80" placeholder="写下一件具体的事，回车添加" />
+        <button class="composer__submit" type="submit">添加</button>
+      </form>
+      <ul id="task-list" class="list"></ul>
+      <p id="list-empty" class="empty">还没有任务，先添加一条吧。</p>
+    </section>
+
+    <footer class="foot">
+      <button id="clear-done" class="ghost-btn" type="button">清除已完成</button>
+      <span class="foot__hint">纯前端 · 离线可用 · localStorage 持久化</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
